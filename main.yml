@@ -74,12 +74,6 @@
     - role: nodejs
       vars:
         node_version: '20.x'
-    - role: shibboleth
-      vars:
-        shibboleth_sp_description: "umasstransit.org"
-        shibboleth_idp_host: webauth.umass.edu
-        shibboleth_idp_entity_id: 'https://webauth.umass.edu/idp/shibboleth'
-        shibboleth_idp_metadata_url: 'https://webauth.umass.edu/idp/shibboleth'
     - role: certbot
       vars:
         certbot_domains:
