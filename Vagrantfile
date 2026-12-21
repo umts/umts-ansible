@@ -17,19 +17,10 @@ Vagrant.configure('2') do |config|
       ansible.playbook = 'main.yml'
       ansible.galaxy_role_file = 'requirements.yml'
       ansible.groups = {
-        'umts_servers' => ['web'],
-        'rails_apps' => ['web'],
-        'umaps_rails' => ['web']
+        'umts_servers' => ['web']
       }
       ansible.extra_vars = {
         running_in_vagrant: true,
-        rails_database_overrides: {
-          database: 'application_production',
-          host: '10.19.69.20',
-          port: 3306,
-          username: 'my_application',
-          password: 'PASSWORD'
-        }
       }
     end
   end
