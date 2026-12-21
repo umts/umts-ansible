@@ -17,6 +17,12 @@ Setup
 2. `script/setup`
 3. Edit your (gitignored) `.env` file as appropriate
 
+Vagrant configuration
+=====================
+By default, Vagrant defines a `main` VM in the `umts_servers` Ansible group.
+To choose different groups or enable companion VMs, copy
+`vagrant.local.yml.example` to `vagrant.local.yml` and edit it.
+
 [ansible]: https://www.ansible.com/
 [direnv]: https://direnv.net/
 [vagrant]: https://www.vagrantup.com/

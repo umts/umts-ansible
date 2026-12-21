@@ -1,0 +1,8 @@
+# Ansible groups assigned to the Vagrant VM. Defaults to [umts_servers].
+groups:
+  - umts_servers
+  # - docker_hosts
+
+# Companion VMs to define. Defaults to an empty list.
+companions:
+  - db

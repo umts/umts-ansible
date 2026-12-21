@@ -1,11 +1,15 @@
 # -*- mode: ruby -*-
 # vi: set ft=ruby :
+# frozen_string_literal: true
 
 require_relative 'lib/ssh_config'
 require_relative 'lib/rhel_subscription'
+require_relative 'lib/vagrant_config'
+
+settings = VagrantConfig.load(__dir__)
 
 Vagrant.configure('2') do |config|
-  config.vm.define 'web', default: true do |web|
+  config.vm.define 'main', default: true do |web|
     web.vm.network 'private_network', ip: '10.19.69.10'
     web.vm.box = 'generic/rhel9'
 
@@ -16,19 +20,12 @@ Vagrant.configure('2') do |config|
       ansible.compatibility_mode = '2.0'
       ansible.playbook = 'main.yml'
       ansible.galaxy_role_file = 'requirements.yml'
-      ansible.groups = {
-        'umts_servers' => ['web']
-      }
+      ansible.groups = settings.groups.to_h { |group| [group, ['main']] }
       ansible.extra_vars = {
-        running_in_vagrant: true,
+        running_in_vagrant: true
       }
     end
   end
 
-  config.vm.define 'db' do |db|
-    db.vm.network 'private_network', ip: '10.19.69.20'
-    db.vm.box = 'bento/ubuntu-24.04'
-
-    db.vm.provision 'shell', path: 'db-server.sh'
-  end
+  settings.configure_companions(config)
 end
